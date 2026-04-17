@@ -1,0 +1,49 @@
+{
+  "_comment": "Example ~/.claude/settings.json snippet. Merge the 'hooks' block into your existing settings.json — do not replace the whole file. Windows users: use the .mjs commands (Node.js). Linux/macOS users: use the .sh commands. Adjust paths to match where you cloned the sync repo.",
+
+  "hooks_linux_or_macos_example": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/claude-context/scripts/snapshot-session.sh"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/claude-context/scripts/cleanup-session.sh"
+          }
+        ]
+      }
+    ]
+  },
+
+  "hooks_windows_example": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node C:/Users/YOU/claude-context/scripts/snapshot-session.mjs"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node C:/Users/YOU/claude-context/scripts/cleanup-session.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}
